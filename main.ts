@@ -1,10 +1,10 @@
 import { mkdirSync, writeFileSync, chmodSync } from "node:fs";
 
 const tip =
-  'Starting your 11-day-late email with "Apologies for the delay" costs 0 energy and fools exactly 0 recipients.';
+  "Tip: saying 'just circling back' lets you chase a coworker while pretending the follow-up was their idea.";
 
-if (tip.length < 1 || tip.length > 160) {
-  throw new Error(`tip length ${tip.length} outside gate 1-160`);
+if (tip.length < 1 || tip.length > 160 || /[\r\n]/.test(tip)) {
+  throw new Error(`tip must be one line of 1-160 characters, got ${tip.length}`);
 }
 
 mkdirSync("/output", { recursive: true });
